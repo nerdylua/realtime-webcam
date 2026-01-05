@@ -333,7 +333,7 @@ export default function RealtimeWebcam() {
               </CardContent>
             </Card>
 
-            <Card className="flex-1 rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-2xl shadow-xl overflow-hidden flex flex-col min-h-[0px] shrink-1">
+            <Card className={`rounded-2xl border border-white/10 bg-[#0A0A0A]/80 backdrop-blur-2xl shadow-xl overflow-hidden flex flex-col transition-all duration-300 ${isExpanded ? 'flex-1 min-h-[120px]' : 'shrink-0'}`}>
               <div 
                 className="p-3 border-b border-white/5 flex items-center justify-between cursor-pointer hover:bg-white/5 transition-colors"
                 onClick={() => setIsExpanded(!isExpanded)}
@@ -342,11 +342,11 @@ export default function RealtimeWebcam() {
                   <Terminal className="size-3 text-white/40" />
                   <span className="text-[10px] uppercase tracking-widest text-white/40 font-semibold">System Log</span>
                 </div>
-                {isExpanded ? <ChevronDown className="size-3 text-white/40" /> : <ChevronUp className="size-3 text-white/40" />}
+                {isExpanded ? <ChevronUp className="size-3 text-white/40" /> : <ChevronDown className="size-3 text-white/40" />}
               </div>
               <div 
                 ref={terminalRef}
-                className="flex-1 p-3 overflow-y-auto font-mono text-[10px] leading-4 text-white/50 space-y-1 scrollbar-hide"
+                className={`overflow-y-auto font-mono text-[10px] leading-4 text-white/50 space-y-1 scrollbar-hide transition-all duration-300 ${isExpanded ? 'flex-1 p-3' : 'h-0 p-0'}`}
               >
                 {logs.length === 0 && <div className="text-white/20 italic">Ready...</div>}
                 {logs.map((log, i) => (
